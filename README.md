@@ -16,7 +16,7 @@ that read `SKILL.md` (Codex, Gemini CLI, Cursor, etc.).
 | [`python-release`](skills/python-release/SKILL.md) | Prepares a release of a uv Python project: SemVer bump from the commits, CHANGELOG (Keep a Changelog, Spanish), version and `uv.lock`, validated by a script; never commits or tags without confirmation. |
 | [`new-python-project`](skills/new-python-project/SKILL.md) | Scaffolds a project from `acodo-template` and keeps every repo's `AGENTS.md` on one shared block of rules (`new`, `migrate`, `sync`, `check`). |
 | [`zensical-site`](skills/zensical-site/SKILL.md) | Creates, migrates, checks and upgrades a Zensical docs site on the [techsical](https://github.com/isidro-rodriguez/techsical) theme and one canonical layout (`docs/`, favicon set, manifest, Spanish mkdocstrings templates, GitHub Pages workflow); `upgrade` diffs overridden templates against each new techsical and Zensical. |
-| [`image-styles`](skills/image-styles/SKILL.md) | Library of house image styles (rules, prompt template, master references, known fixes) for DALL·E/ChatGPT and Gemini Nano Banana; first style `cartoon-icon`. CI publishes ready-to-upload bundles for a Custom GPT, a Gem and Claude on the [`image-styles-latest`](../../releases/tag/image-styles-latest) release. |
+| [`image-styles`](skills/image-styles/SKILL.md) | Library of house image styles (rules, prompt template, master references, known fixes) for DALL·E/ChatGPT and Gemini Nano Banana; styles `cartoon-icon` and `pyrography`. CI publishes ready-to-upload bundles for a Custom GPT, a Gem and Claude on the [`image-styles-latest`](../../releases/tag/image-styles-latest) release. |
 
 ## Layout
 
