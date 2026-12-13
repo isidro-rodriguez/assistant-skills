@@ -11,7 +11,7 @@ a page of that colour (the house style of an illustrated interactive novel).
 
 | Rule | Prompt wording |
 |---|---|
-| Ratio 1:1 | `square 1:1 (1024 × 1024) canvas` |
+| Any ratio | No ratio of its own: `{ratio}` only when the user asks for one, otherwise no ratio wording at all |
 | Burnt browns only | `Burnt-brown linework only` with the five browns of the palette below; `black ink, pure black` in AVOID |
 | Line with weight | `Contour line varies in weight: heavier on the shadow side and contact points, thinner or broken on the lit side.` |
 | Shading by hatching, never gradients | `Shading only with parallel hatching that follows the form, cross-hatching in the deepest shadows, and stippling for soft midtones. No smooth gradients, no blending.` |
@@ -27,6 +27,7 @@ a page of that colour (the house style of an illustrated interactive novel).
 | Variable | Required | Default |
 |---|---|---|
 | `{subject}` | yes | — |
+| `{ratio}` | no | none: the style fixes no ratio. If the user gives one (`square 1:1`, `landscape 3:2`, `portrait 9:16`…), write it with the canvas size the generator offers |
 | `{framing}` | no | `isolated motif, about 70% of the canvas, empty margin on all four sides` |
 | `{background}` | no | `#EBD5B5` (the colour of the novel's pages) |
 | `{setting}` | no | `Contemporary setting, year 2023, Mediterranean Europe: clothing, buildings, furniture, vehicles and tools of 2023, nothing period-looking.` Write `—` to drop the line |
@@ -38,7 +39,7 @@ Pyrography illustration: a drawing burned into a surface with a hot pen,
 reproduced as artwork on a plain flat warm paper-coloured background ({background}).
 
 SUBJECT: {subject}
-FRAMING: square 1:1 (1024 × 1024) canvas, {framing}
+FRAMING: {ratio} canvas, {framing}
 
 TECHNIQUE:
 - Burnt-brown linework only: deep burnt brown (#541C08) for contours and dense shadows,
@@ -68,14 +69,14 @@ frames, borders, vignette, coffee stains, burnt edges, torn paper, aged parchmen
 medieval ornament, calligraphy, wax seals, fantasy elements.
 ```
 
-If `{setting}` is `—`, delete that technique line. If the subject must carry
+If `{ratio}` has no value, write `FRAMING: {framing}`. If `{setting}` is `—`, delete that technique line. If the subject must carry
 text (a sign, a document), replace `text, letters, numbers,` in AVOID with
 `Only these words are readable, copied letter by letter: "…". No other words,
 letters or numbers anywhere.` and put the exact words in the subject.
 
 ## Checklist
 
-- [ ] Square; background is one flat paper colour edge to edge, with no white anywhere.
+- [ ] The ratio asked for, if any; background is one flat paper colour edge to edge, with no white anywhere.
 - [ ] Only burnt browns; no black, no other hue.
 - [ ] Shading is hatching, cross-hatching or stippling; no smooth gradient.
 - [ ] The motif's edges fray out; no straight cut, frame or box.
@@ -102,16 +103,19 @@ ending with `Keep everything else identical.`
 
 ## Masters
 
-All in `assets/pyrography/`, PNG on the `#EBD5B5` background. Attach all three when
+All in `assets/pyrography/`, PNG on the `#EBD5B5` background. One is landscape 3:2, one portrait 2:3 and one square, so no ratio dominates; the ratio is never taken from them. Attach all three when
 generating with the default background; with another `{background}`, attach them
 for technique only and say so (`Use the attached images for technique only; the
 background colour is {background}.`).
 
 | File | Subject | What it shows |
 |---|---|---|
-| `ref-01-crane.png` | Tower crane over an unfinished concrete building | Architecture: straight structure, perspective, frayed grass at the base |
-| `ref-02-coffee.png` | Espresso cup under a coffee-machine spout | Object close-up: hatching on curved surfaces, stippled steam |
+| `ref-01-street.png` | Street roadworks seen from a balcony, landscape 3:2 | Street scene: buildings, cars and figures in perspective, edges frayed on all four sides |
+| `ref-02-coat-stand.png` | Wooden coat stand with a raincoat, a scarf and an umbrella, portrait 2:3 | Isolated object: hatching on wood, fabric folds and knit, floor tiles fraying out |
 | `ref-03-bearded-man.png` | Bust of a bearded man | Character: face modelling, dense hatching in hair and beard, frayed shoulders |
 
-The masters are the novel's raw illustrations (DALL·E / ChatGPT image generation,
-on white) with the white multiplied into `#EBD5B5`.
+`ref-01` and `ref-03` are the novel's raw illustrations (DALL·E / ChatGPT image generation,
+on white) with the white multiplied into `#EBD5B5`. `ref-02` was generated directly on
+`#EBD5B5` with this style's template and one edit (darker, denser hatching); it is an
+832 × 1248 JPEG export saved as PNG: replace it with a PNG export when available
+(keep the file name).
