@@ -1,0 +1,42 @@
+name: image-styles-bundles
+
+# Builds the ChatGPT / Gemini / Claude bundles of skills/image-styles and
+# publishes them on the moving release "image-styles-latest".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/image-styles/**"
+      - "scripts/build_image_bundles.py"
+      - ".github/workflows/image-styles.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: image-styles-release
+  cancel-in-progress: true
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scripts/build_image_bundles.py --out out
+      - name: Publish release image-styles-latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete image-styles-latest --cleanup-tag --yes || true
+          gh release create image-styles-latest out/* \
+            --target "$GITHUB_SHA" \
+            --title "image-styles (latest)" \
+            --notes "Bundles of skills/image-styles built from ${GITHUB_SHA::7}.
+          - image-styles-chatgpt.zip: paste instructions.md into a Custom GPT and upload knowledge/.
+          - image-styles-gemini.zip: paste instructions.md into a Gem and upload knowledge/.
+          - image-styles.skill: upload to Claude (Settings → Capabilities → Skills)."
